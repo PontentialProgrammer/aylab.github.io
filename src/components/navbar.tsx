@@ -22,7 +22,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
+    const handleScroll = () => setScrolled(window.scrollY > 4);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -49,8 +49,10 @@ export default function Navbar() {
         }`}
         style={{
           backgroundColor: scrolled
-            ? "color-mix(in srgb, var(--bg) 75%, transparent)"
+            ? "color-mix(in srgb, var(--bg) 68%, transparent)"
             : "transparent",
+          backdropFilter: scrolled ? "blur(16px) saturate(160%)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(16px) saturate(160%)" : "none",
         }}
       >
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">

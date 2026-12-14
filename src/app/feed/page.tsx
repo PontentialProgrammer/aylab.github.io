@@ -40,7 +40,9 @@ function extractImagesFromHtml(html: string): string[] {
   const regex = /<img[^>]+src=["']([^"']+)["']/gi;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(html)) !== null) {
-    urls.push(match[1]);
+    if (match[1] && match[1].trim()) {
+      urls.push(match[1].trim());
+    }
   }
   return urls;
 }

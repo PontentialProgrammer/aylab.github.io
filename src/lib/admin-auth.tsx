@@ -18,21 +18,27 @@ const DEFAULT_SECRET = "aylab2026"; // Fallback development secret
 
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-  const [loaded, setLoaded] = useState<boolean>(false);
 
   useEffect(() => {
-    const authStatus = localStorage.getItem("aylab_admin_auth");
-    if (authStatus === "true") {
-      setIsAuthenticated(true);
+    try {
+      const authStatus = localStorage.getItem("aylab_admin_auth");
+      if (authStatus === "true") {
+        setIsAuthenticated(true);
+      }
+    } catch {
+      // ignore storage errors
     }
-    setLoaded(true);
   }, []);
 
   const login = (password: string) => {
     const correctPassword =
       process.env.NEXT_PUBLIC_ADMIN_PASSWORD || DEFAULT_SECRET;
     if (password === correctPassword) {
-      localStorage.setItem("aylab_admin_auth", "true");
+      try {
+        localStorage.setItem("aylab_admin_auth", "true");
+      } catch {
+        // ignore
+      }
       setIsAuthenticated(true);
       return true;
     }
@@ -40,17 +46,13 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = () => {
-    localStorage.removeItem("aylab_admin_auth");
+    try {
+      localStorage.removeItem("aylab_admin_auth");
+    } catch {
+      // ignore
+    }
     setIsAuthenticated(false);
   };
-
-  if (!loaded) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#4A6741] border-t-transparent" />
-      </div>
-    );
-  }
 
   return (
     <AdminAuthContext.Provider value={{ isAuthenticated, login, logout }}>

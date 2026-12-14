@@ -1,5 +1,7 @@
 import { WRITINGS } from "@/data/writings";
 
+export const dynamic = "force-static";
+
 export async function GET() {
   const siteUrl = "https://aylab.dev";
 

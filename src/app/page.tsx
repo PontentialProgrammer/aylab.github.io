@@ -69,14 +69,6 @@ export default function HomePage() {
           >
             Substack
           </a>
-          <span className="text-[var(--border)]">/</span>
-          <Link
-            href="/admin"
-            className="text-[var(--fg-muted)]/60 transition-colors hover:text-[#C87A4B]"
-            title="Studio Gate"
-          >
-            Studio
-          </Link>
         </div>
       </section>
 

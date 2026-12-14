@@ -1,0 +1,308 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────────────────────────────────
+   AY.LAB Design System — Modern Editorial Theme
+   ─────────────────────────────────────────────────── */
+
+@theme {
+  /* ── Color Palette: Obsidian, Deep Espresso & Warm Amber/Cognac ── */
+  --color-ink: #0C0B0A;
+  --color-ink-deep: #171513;
+  --color-cream: #F6F3EE;
+  --color-muted: #9A8E82;
+  --color-border-dark: #26221F;
+
+  /* Modern Amber/Cognac Accent */
+  --color-accent: #C87A4B;
+  --color-accent-bright: #E08A54;
+  --color-accent-soft: rgba(200, 122, 75, 0.15);
+
+  /* ── Typography — Modern Contemporary Stack ── */
+  --font-headline: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-ui: "Inter", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* ── Sizing & Prose ── */
+  --width-prose: 68ch;
+  --width-wide: 90rem;
+
+  --transition-theme: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* ───────────────────────────────────────────────────
+   Dark / Light mode CSS variables
+   ─────────────────────────────────────────────────── */
+
+:root {
+  --bg: #F3ECE2;
+  --bg-raised: #E8DFD1;
+  --fg: #1F1915;
+  --fg-muted: #6E5D4F;
+  --border: #D5C8B8;
+  --code-bg: #E5DACB;
+  --selection-bg: rgba(166, 93, 52, 0.22);
+  --selection-fg: #1F1915;
+  --scrollbar-track: #E8DFD1;
+  --scrollbar-thumb: #C4B4A1;
+  --accent: #A65D34;
+  --accent-bright: #C87A4B;
+  --accent-soft: rgba(166, 93, 52, 0.14);
+}
+
+.dark {
+  --bg: #0C0B0A;
+  --bg-raised: #171513;
+  --fg: #F6F3EE;
+  --fg-muted: #9A8E82;
+  --border: #26221F;
+  --code-bg: #171513;
+  --selection-bg: rgba(224, 138, 84, 0.35);
+  --selection-fg: #F6F3EE;
+  --scrollbar-track: #0C0B0A;
+  --scrollbar-thumb: #26221F;
+  --accent: #C87A4B;
+  --accent-bright: #E08A54;
+  --accent-soft: rgba(200, 122, 75, 0.15);
+}
+
+/* ───────────────────────────────────────────────────
+   Base Resets
+   ─────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--fg);
+  min-height: 100dvh;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ───────────────────────────────────────────────────
+   Scrollbar
+   ─────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-muted);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* ───────────────────────────────────────────────────
+   Headings & Modern Typography
+   ─────────────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+  color: var(--fg);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+/* ───────────────────────────────────────────────────
+   Editorial Prose Styles
+   ─────────────────────────────────────────────────── */
+
+.prose {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--fg);
+  max-width: var(--width-prose);
+}
+
+.prose p {
+  margin-bottom: 1.5em;
+  color: var(--fg);
+}
+
+.prose h1 {
+  font-size: 2.25rem;
+  margin-top: 1.8em;
+  margin-bottom: 0.7em;
+  letter-spacing: -0.035em;
+}
+
+.prose h2 {
+  font-size: 1.625rem;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  letter-spacing: -0.025em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+}
+
+.prose a {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+
+.prose a:hover {
+  color: var(--accent);
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25em;
+  margin-left: 0;
+  margin-top: 1.75em;
+  margin-bottom: 1.75em;
+  color: var(--fg-muted);
+  font-style: italic;
+  font-size: 1.125rem;
+}
+
+.prose ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.prose li {
+  margin-bottom: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5em 0;
+}
+
+.prose figure {
+  margin: 2em 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  display: block;
+  margin: 0 auto;
+}
+
+.prose figcaption {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  margin-top: 0.6em;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 0.25rem;
+  color: var(--accent-bright);
+}
+
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 1.25em 1.5em;
+  overflow-x: auto;
+  margin-top: 1.6em;
+  margin-bottom: 1.6em;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: var(--fg);
+  font-size: inherit;
+}
+
+/* ───────────────────────────────────────────────────
+   Interactive Link Utilities
+   ─────────────────────────────────────────────────── */
+
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
